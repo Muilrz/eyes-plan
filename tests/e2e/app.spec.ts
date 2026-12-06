@@ -144,6 +144,7 @@ test('上传药品照片、保存医嘱和登记用完后切换', async ({ page 
   await anterior.locator('summary').click();
   await anterior.getByRole('button', { name: '登记用完' }).click();
   await page.getByRole('dialog').getByRole('button', { name: '确认', exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
   await page.getByLabel('药物间隔（分钟）').fill('12');
   const replacement = page.locator('.med-editor').nth(5);
   await replacement.locator('summary').click();
