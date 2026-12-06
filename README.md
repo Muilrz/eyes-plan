@@ -16,6 +16,12 @@
 
 生产预览默认地址为 http://localhost:4173。同一台电脑浏览器可以通过 localhost 验证 Service Worker。手机请用 HTTPS 部署地址进行安装与离线验收。
 
+## GitHub Pages
+
+线上地址为 [EyeCare](https://muilrz.github.io/eyes-plan/)。推送到 `main` 后，GitHub Actions 会测试、构建并发布站点。仓库的 Pages 发布来源设为 GitHub Actions。 [GitHub Pages 配置说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+部署流程从 Pages 获取站点子路径，应用资源、安装图标和 Service Worker 都使用该路径。已有本地或 Vercel 记录可在旧地址导出 JSON，再到新地址导入。
+
 ## 部署到 Vercel
 
 1. 将项目推送到自己的 Git 仓库，在 Vercel 导入仓库，项目框架选择 Vite。

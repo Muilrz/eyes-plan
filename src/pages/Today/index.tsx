@@ -61,7 +61,7 @@ export default function Today({ data, now, run }: { data: Data; now: number; run
       </div>
       <div className="hero-art" aria-hidden="true">
         <Sparkles className="hero-spark" size={29} /><Heart className="hero-heart" size={19} />
-        <img src="/images/kitten.webp" alt="" width="190" height="190" />
+        <img src={import.meta.env.BASE_URL + 'images/kitten.webp'} alt="" width="190" height="190" />
       </div>
     </section>
 

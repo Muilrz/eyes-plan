@@ -6,7 +6,7 @@ const start = Date.parse('2026-12-07T08:00:00+08:00');
 async function openApp(page: Page, now = start) {
   await page.clock.install({ time: now - 10_000 });
   await page.clock.pauseAt(now);
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByRole('heading', { name: '今日用药' })).toBeVisible();
 }
 
@@ -51,19 +51,25 @@ test('生产版离线加载、记录持久化与安装资源', async ({ page, co
     const registration = await navigator.serviceWorker.getRegistration();
     return Boolean(registration?.active && navigator.serviceWorker.controller);
   })).toBe(true);
-  const response = await page.request.get('/manifest.webmanifest');
+  const response = await page.request.get('./manifest.webmanifest');
   const manifest = await response.json();
   expect(manifest.display).toBe('standalone');
+  const appURL = new URL('./', page.url()).href;
+  const manifestURL = response.url();
+  for (const path of [manifest.id, manifest.start_url, manifest.scope]) {
+    expect(new URL(path, manifestURL).href).toBe(appURL);
+  }
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).scope)).toBe(appURL);
   expect(manifest.icons).toEqual(expect.arrayContaining([
     expect.objectContaining({ sizes: '192x192', purpose: 'any' }),
     expect.objectContaining({ sizes: '512x512', purpose: 'maskable' }),
   ]));
-  for (const icon of manifest.icons) expect((await page.request.get('/' + icon.src)).ok()).toBe(true);
+  for (const icon of manifest.icons) expect((await page.request.get(new URL(icon.src, manifestURL).href)).ok()).toBe(true);
   if (browserName === 'chromium') {
     const installation = await chromium.launchPersistentContext('', { baseURL, channel });
     try {
       const installPage = installation.pages()[0];
-      await installPage.goto('/');
+      await installPage.goto('./');
       const session = await installation.newCDPSession(installPage);
       await expect.poll(async () => (await session.send('Page.getInstallabilityErrors')).installabilityErrors).toEqual([]);
     } finally {

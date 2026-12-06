@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  base: process.env.EYECARE_BASE_PATH ?? '/',
   plugins: [
     react(),
     tailwindcss(),
@@ -12,13 +13,13 @@ export default defineConfig({
       includeAssets: ['icons/apple-touch.png', 'icons/icon.svg', 'images/kitten.webp'],
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,webp,webmanifest}'] },
       manifest: {
-        id: '/',
+        id: './',
         name: 'EyeCare · 术后用药管理',
         short_name: 'EyeCare',
         description: '半飞秒术后眼药水、疗程和复查记录',
         lang: 'zh-CN',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
         display: 'standalone',
         background_color: '#fff0f5',
         theme_color: '#fff0f5',
